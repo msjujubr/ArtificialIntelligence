@@ -424,10 +424,3 @@ python -m unittest discover -s tests -v
 ```
 
 O arquivo `tests/test_supervised.py` contém testes da parte de classificação, enquanto `tests/test_problem.py` contém testes relacionados ao problema de otimização.
-
-## Entrega
-
-```bash
-git tag v1.0-submissao
-git push origin v1.0-submissao
-```
