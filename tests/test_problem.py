@@ -1,5 +1,5 @@
 import unittest
-from src.problem import NumberGuessingProblem
+from src.optimization.problem import NumberGuessingProblem
 
 
 class TestNumberGuessingProblem(unittest.TestCase):

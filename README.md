@@ -1,162 +1,279 @@
-# Sistema de Classificação
+# Aprendizado de Máquina e Computação Natural
 
-![Python](https://img.shields.io/badge/Linguagem-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![CSV](https://img.shields.io/badge/Formato-CSV-000000?style=for-the-badge&logo=csv&logoColor=white)
-![DATA](https://img.shields.io/badge/Formato-DATA-000000?style=for-the-badge&logo=data&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classifica%C3%A7%C3%A3o-2E8B57?style=for-the-badge)
+![Computação Natural](https://img.shields.io/badge/Computa%C3%A7%C3%A3o%20Natural-AG%20%7C%20PSO%20%7C%20CLONALG-6A5ACD?style=for-the-badge)
 
 
+Este projeto reúne duas aplicações independentes: uma ferramenta genérica para comparação de classificadores supervisionados (`parte 1`) e um estudo de otimização de árvores de decisão para um jogo de adivinhação de números (`parte 2`).
 
-Este sistema consiste em utilizar **bases tabulares em `.csv` ou `.data`** para analise. Não há nomes de colunas, classes ou domínio fixos no código. A cada execução, o usuário escolhe o dataset e informa qual coluna representa a classe que o modelo deverá prever.
+## Visão geral
 
-O programa compara cinco classificadores: Árvore de Decisão, KNN, SVM, Random Forest e AdaBoost.
+| Parte | Objetivo | Métodos |
+|---|---|---|
+| **Parte 1 — Aprendizado supervisionado** | Carregar uma base tabular escolhida pelo usuário e comparar classificadores com um protocolo experimental comum. | Árvore de Decisão, KNN, SVM, Random Forest e AdaBoost. |
+| **Parte 2 — Computação Natural (Tema 22)** | Construir uma árvore de perguntas para identificar um número inteiro entre 1 e 16, buscando reduzir a quantidade média de perguntas. | Algoritmo Genético (AG), Otimização por Enxame de Partículas (PSO) e Sistema Imunológico Artificial (CLONALG). |
 
-## Pasta de bases de dados
+As partes têm domínios e objetivos distintos. A Parte 1 foi desenvolvida de forma genérica: o código não fixa os nomes das colunas, as classes ou o domínio do conjunto de dados. A Parte 2 utiliza o problema de otimização definido no Tema 22.
 
-Coloque na pasta `data/` os datasets tabulares que deseja analisar. O sistema reconhece datasets `.csv` e `.data`.
+## Estrutura do repositório
 
 ```text
-.
-└── data/
-    ├── exemplo.data
-    ├── meu_dataset.csv
-    └── outro_dataset.data
+ArtificialIntelligence/
+├── README.md
+├── requirements.txt
+├── main.py
+├── data/
+│   ├── fichas/
+│   │   └── ficha_template.md
+│   ├── raw/
+│   ├── processed/
+│   ├── iris.data
+│   └── Maternal Health Risk Data Set.csv
+├── reports/
+│   └── README.md
+├── results/
+│   ├── iris/
+│   └── Maternal Health Risk Data Set/
+├── src/
+│   ├── supervised/
+│   │   ├── data_loader.py
+│   │   ├── eda.py
+│   │   ├── models.py
+│   │   └── train.py
+│   └── optimization/
+│       ├── problem.py
+│       ├── genetic.py
+│       ├── swarm.py
+│       ├── immune.py
+│       └── experiment.py
+└── tests/
+    ├── test_supervised.py
+    └── test_problem.py
 ```
 
-### Convenções de leitura
+**Parte 1 — `src/supervised/`**
 
-| Opção | Comportamento padrão |
+| Arquivo | Responsabilidade |
 |---|---|
-| dataset `.csv` | Primeira linha interpretada como cabeçalho. |
-| dataset `.data` | Sem cabeçalho; colunas recebem nomes `atributo_1`, `atributo_2`, etc. |
-| Separador | Detecção automática de vírgula, ponto e vírgula, TAB ou `|`. |
-| Ausentes | Tokens comuns como vazio, `?`, `NA`, `N/A` e `null` são tratados como ausentes. |
+| `data_loader.py` | Descoberta e leitura das bases `.csv` e `.data`, com interpretação de cabeçalho, separador e valores ausentes. |
+| `eda.py` | Análise exploratória, estatísticas descritivas e geração de tabelas e gráficos para caracterizar a base. |
+| `models.py` | Preparação dos dados, pipelines e definição dos cinco classificadores e de suas configurações. |
+| `train.py` | Treinamento, busca de hiperparâmetros, avaliação e gravação dos resultados da classificação. |
 
-_Se a convenção do dataset for diferente, utilize `--header` e `--separator` para informar o formato correto. O programa mostra uma prévia da tabela antes de solicitar a variável-alvo._
+**Parte 2 — `src/optimization/`**
 
+| Arquivo | Responsabilidade |
+|---|---|
+| `problem.py` | Representação da árvore, decodificação dos cromossomos, simulação das perguntas e cálculo da função objetivo. |
+| `genetic.py` | Implementação do Algoritmo Genético. |
+| `swarm.py` | Implementação do PSO. |
+| `immune.py` | Implementação do método imune CLONALG. |
+| `experiment.py` | Execuções independentes, coleta de métricas, gravação de tabelas e geração de gráficos comparativos. |
 
-O sistema não identifica automaticamente qual coluna é a variável-alvo. Essa seleção deve ser informada pelo usuário durante a execução ou por `--target`.
+O lançador `main.py` fica na raiz e encaminha a execução para a Parte 1 ou para a Parte 2. Os testes estão organizados em `tests/`. Os resultados de cada base da Parte 1 são separados por dataset em `results/`; os resultados da Parte 2 são gravados em `results/tables/`, `results/figures/` e `results/histories.json`.
 
-Cada dataset usado neste projeto, há uma cópia do dataset `ficha_dataset_template.md`, com registros da origem, autoria, licença/condições de uso, domínio, quantidade de instâncias, atributos, variável-alvo e justificativa.
+## Requisitos e instalação
 
+- Python **3.10 ou superior**;
+- dependências listadas em `requirements.txt`;
 
-## Instalação e Execução
+Recomenda-se utilizar um ambiente virtual. Na raiz do repositório:
 
-Para instalação das dependências (recomenda-se Python 3.10 ou superior):
 ```bash
 python -m venv .venv
-source .venv/bin/activate      # Linux/macOS
-# .venv\Scripts\activate       # Windows
+
+# Linux/macOS
+source .venv/bin/activate
+
+# Windows (PowerShell)
+# .venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 ```
 
-Para testar o sistema:
+## Execução do sistema
+
+O lançador unificado recebe o nome da parte como primeiro argumento. Para consultar a ajuda geral ou as opções específicas de cada parte:
 
 ```bash
-python -m unittest discover -s tests -v
+python main.py --help
+python main.py supervised --help
+python main.py optimization --help
 ```
 
-### Execução interativa
+### Parte 1 — Classificação Supervisionada
 
-Na raiz do projeto:
+Na execução interativa, o programa procura arquivos `.csv` e `.data` em `data/`. Se houver somente uma base, ela é selecionada automaticamente; se houver mais de uma, o usuário escolhe uma opção e, em seguida, informa a coluna-alvo.
 
 ```bash
-python run.py
+python main.py supervised
 ```
 
-O sistema:
-
-1. procura datasets `.csv` e `.data` em `data/`;
-2. se houver mais de um, permite escolher o dataset;
-3. carrega os dados e exibe uma prévia;
-4. lista as colunas e pede que o usuário selecione a variável-alvo;
-5. executa a EDA, o pré-processamento, o ajuste dos modelos e a avaliação;
-6. salva os resultados em `results/<nome-dataset>/`.
-
-A coluna-alvo é a coluna que contém a resposta conhecida (classe) de cada registro. Por exemplo, em uma base de espécies de flores, é a coluna que contém o nome da espécie. O usuário precisa escolhê-la e conter pelo menos duas classes.
-
-Cada coluna precisa ter amostras suficientes para a divisão estratificada e validação cruzada. Uma base pequena pode não ser adequada.
-
-### Execução por parâmetros
-
-Também é possível executar sem interação, informando dataset e alvo:
+Também é possível informar a base e a variável-alvo diretamente:
 
 ```bash
-python run.py --file meu_dataset.csv --target classe
+python main.py supervised --file "nome.csv" --target coluna
 ```
 
-A coluna-alvo pode ser informada pelo nome ou pelo índice começando em 1.
-
-Exemplos:
+O índice da coluna-alvo começa em `1`. Os demais parâmetros da classificação, como `--header`, `--separator`, `--drop-cols`, `--categorical-cols`, `--test-size`, `--seed`, `--cv-folds`, `--jobs` e `--output`, são informados após `supervised`. Por exemplo:
 
 ```bash
-python run.py --file iris.data --target 5 --header absent --separator comma
-python run.py --file clientes.csv --target inadimplente --header present --separator semicolon
+python main.py supervised \
+    --file "meu_dataset.csv" \
+    --target classe \
+    --header present \
+    --separator semicolon \
+    --categorical-cols sexo,regiao \
+    --drop-cols id \
+    --test-size 0.20 \
+    --seed 42 \
+    --cv-folds 5 \
+    --jobs 1
 ```
 
-Quando uma coluna contém códigos numéricos que representam categorias (por exemplo, `sexo` codificado como `0` e `1`), informe-a em `--categorical-cols` para que o sistema não trate esses códigos como uma escala numérica:
+Por padrão, os resultados da base são salvos em `results/<nome-do-dataset>/`. O diretório pode ser alterado com `--output`.
+
+### Executar a Parte 2 — Jogo de Adivinhação
+
+Para executar AG, PSO e CLONALG nas instâncias `4`, `8` e `16`, com 10 execuções independentes e orçamento de 3.000 avaliações por execução:
 
 ```bash
-python run.py --file clientes.csv --target inadimplente --categorical-cols sexo,regiao
+python main.py optimization
 ```
 
-### **Parâmetros disponíveis:**
+A configuração também pode ser explicitada ou modificada:
+
+```bash
+python main.py optimization \
+    --instances 4 8 16 \
+    --runs 10 \
+    --budget 3000 \
+    --seed 2026
+```
+
+Para visualizar a árvore equilibrada de referência da instância `N=16`, sem executar os experimentos:
+
+```bash
+python main.py optimization --demo
+```
+
+Os parâmetros aceitos por `optimization` são:
+
+| Parâmetro | Descrição | Padrão |
+|---|---|---:|
+| `--instances` | Uma ou mais instâncias, informadas como inteiros. | `4 8 16` |
+| `--runs` | Número de execuções independentes por algoritmo e instância. | `10` |
+| `--budget` | Limite de avaliações da função objetivo por execução. | `3000` |
+| `--seed` | Semente-base utilizada para derivar as sementes das execuções. | `2026` |
+| `--demo` | Exibe a árvore equilibrada para `N=16` e encerra, sem iniciar os experimentos. | Desativado |
+
+
+---
+
+## Parte 1 — Classificação Supervisionada
+A aplicação trabalha com bases tabulares nos formatos **`.csv` e `.data`**, sem depender de um domínio, de nomes fixos de atributos ou de uma variável-alvo predefinida. Em cada execução, o usuário escolhe o dataset e informa qual coluna contém a classe que deverá ser prevista.
+
+Os cinco classificadores comparados são:
+
+1. **Árvore de Decisão** (`DecisionTreeClassifier`);
+2. **K-Nearest Neighbors — KNN** (`KNeighborsClassifier`);
+3. **Support Vector Machine — SVM** (`SVC`);
+4. **Random Forest** (`RandomForestClassifier`);
+5. **AdaBoost** (`AdaBoostClassifier`).
+
+O fluxo inclui carregamento dos dados, análise exploratória, pré-processamento, seleção de hiperparâmetros por validação cruzada e avaliação final em um conjunto de teste reservado.
+
+### Bases de dados
+Os arquivos de dados são armazenados em `data/`. Como padrão, adota-se as seguintes convenções de leitura:
+
+| Formato/opção | Comportamento |
+|---|---|
+| `.csv` | A primeira linha é interpretada como cabeçalho. |
+| `.data` | É interpretado sem cabeçalho; as colunas recebem nomes como `atributo_1`, `atributo_2` etc. |
+| Separador | Detecção automática de vírgula, ponto e vírgula, TAB ou barra vertical (`|`). |
+| Valores ausentes | Tokens como campo vazio, `?`, `NA`, `N/A` e `null` são reconhecidos como ausentes. |
+
+Quando a convenção do arquivo for diferente, o formato pode ser informado pelos parâmetros de cabeçalho e separador da interface de classificação. O sistema apresenta uma prévia dos dados antes da escolha da variável-alvo.
+
+**A variável-alvo não é escolhida automaticamente.** Ela deve ser indicada pelo usuário. A coluna selecionada precisa conter pelo menos duas classes para uma tarefa de classificação.
+
+#### Registro da origem do dataset
+Para cada dataset adicionado, registre em uma ficha:
+
+- nome e endereço de origem (UCI Machine Learning Repository ou Kaggle);
+- autoria, quando disponível;
+- licença e condições de uso;
+- domínio e descrição do problema;
+- quantidade de instâncias e atributos;
+- significado dos atributos e da variável-alvo;
+- justificativa da escolha e limitações conhecidas.
+
+O arquivo `data/fichas/ficha_template.md` serve como modelo para esse registro. Assim, não é submetido ao repositório nenhum banco de dados.
+
+### Parâmetros da classificação
 | Parâmetro | Descrição |
 |---|---|
-| `--file` | Nome/caminho do dataset `.csv` ou `.data`. Se omitido, seleciona automaticamente se houver um único dataset ou lista as opções. |
-| `--target` | Nome ou índice (1-based) da coluna-alvo. Se omitido, pergunta durante a execução. |
-| `--header` | `auto`, `present` ou `absent`. `auto` assume cabeçalho em `.csv` e ausência em `.data`. |
+| `--file` | Nome ou caminho do dataset `.csv` ou `.data`. Se omitido, a aplicação seleciona a única base disponível ou apresenta as opções. |
+| `--target` | Nome ou índice (a partir de 1) da coluna-alvo. Se omitido, a aplicação solicita a escolha durante a execução. |
+| `--header` | `auto`, `present` ou `absent`. Por padrão, `.csv` é tratado com cabeçalho e `.data` sem cabeçalho. |
 | `--separator` | `auto`, `comma`, `semicolon`, `tab`, `pipe` ou `whitespace`. |
-| `--drop-cols` | Colunas que devem ser ignoradas, separadas por vírgula. Ex.: `--drop-cols id,codigo`. |
-| `--categorical-cols` | Colunas que devem ser tratadas como categorias mesmo quando aparecem como números. Ex.: `--categorical-cols sexo,regiao`. |
-| `--test-size` | Proporção separada para teste; padrão `0.20`. |
-| `--seed` | Semente aleatória; padrão `42`. |
-| `--cv-folds` | Número desejado de folds; padrão `5`. O sistema reduz esse valor se uma classe tiver poucas amostras. |
-| `--jobs` | Processos paralelos do GridSearchCV; padrão `1`. |
-| `--output` | Pasta de saída personalizada. |
+| `--drop-cols` | Colunas que devem ser ignoradas, separadas por vírgula. Exemplo: `id,codigo`. |
+| `--categorical-cols` | Colunas que devem ser categóricas mesmo quando armazenadas como números. |
+| `--test-size` | Proporção reservada para teste. Padrão: `0.20`. |
+| `--seed` | Semente aleatória. Padrão: `42`. |
+| `--cv-folds` | Número desejado de folds da validação cruzada. Padrão: `5`; pode ser reduzido quando uma classe tem poucas amostras. |
+| `--jobs` | Número de processos paralelos usados pelo `GridSearchCV`. Padrão: `1`. |
+| `--output` | Diretório personalizado para salvar os resultados. |
 
-## Pré-processamento e Experimentação
+Todos esses parâmetros são passados após o subcomando `supervised`; consulte `python main.py supervised --help` para ver a interface disponibilizada pelo lançador.
 
-### Pré-processamento 
-O sistema identifica tipos de atributos a partir dos dados carregados:
+### Análise exploratória e pré-processamento
+A análise exploratória considera, no mínimo, a quantidade de amostras e atributos, os tipos de variáveis, a distribuição das classes, os valores ausentes, as duplicidades e as estatísticas descritivas. Também são produzidos gráficos para apoiar a interpretação da base. 
 
-- **Atributos numéricos:** valores ausentes são preenchidos pela mediana, estimada dentro de cada fold de treino.
-- **Atributos categóricos:** valores ausentes são preenchidos pela categoria mais frequente e as categorias são convertidas por One-Hot Encoding.
-- **Códigos categóricos numéricos:** podem ser indicados manualmente com `--categorical-cols`; isso evita interpretar códigos como 1, 2 e 3 como medidas contínuas.
-- **KNN e SVM:** são avaliados com e sem `StandardScaler`. O escalonamento está dentro do Pipeline e é ajustado somente nos dados de treino de cada fold. O SVM possui limite de iterações e os avisos de convergência são registrados, pois dados sem escala podem dificultar o ajuste.
-- **Árvore, Random Forest e AdaBoost:** usam imputação/codificação, sem escalonamento adicional.
-- **Valores ausentes no alvo:** registros sem classe conhecida são removidos, porque não podem ser usados em aprendizado supervisionado.
-- **Colunas inteiramente vazias:** são removidas, pois não possuem informação para imputação.
-- **Duplicatas:** são contabilizadas na EDA, mas não são removidas automaticamente.
+Para esta parte, o pré-processamento é definido como:
 
-Colunas identificadoras, como `id`, não são removidas automaticamente: dependendo do dataset, podem ou não ter valor preditivo. Quando não forem relevantes, informe-as em `--drop-cols`.
+- **Atributos numéricos:** valores ausentes são imputados pela mediana.
+- **Atributos categóricos:** valores ausentes são imputados pela categoria mais frequente e as categorias são convertidas por One-Hot Encoding.
+- **Códigos categóricos numéricos:** podem ser indicados por `--categorical-cols`, evitando que códigos como `1`, `2` e `3` sejam interpretados como medidas contínuas.
+- **KNN e SVM:** são avaliados com e sem `StandardScaler`.
+- **Árvore de Decisão, Random Forest e AdaBoost:** utilizam imputação e codificação, sem escalonamento adicional.
+- **Registros sem classe conhecida:** são removidos, pois não podem ser utilizados no treinamento supervisionado.
+- **Colunas inteiramente vazias:** são removidas por não fornecerem informação para imputação.
+- **Duplicidades:** são contabilizadas na análise exploratória, mas não são removidas automaticamente.
+
+Colunas identificadoras, como `id`, não são removidas automaticamente; quando não forem relevantes para a previsão, devem ser informadas em `--drop-cols`.
 
 ### Modelos e hiperparâmetros
 
-| Modelo | Parâmetros avaliados |
+| Modelo | Configurações avaliadas |
 |---|---|
-| Decision Tree | `criterion`: gini/entropy; `max_depth`: None/5; `min_samples_leaf`: 1/2. |
-| KNN | Três valores de `k` (adaptados ao tamanho do treino); distância Manhattan/Euclidiana; com e sem escalonamento. |
-| SVM | kernels linear/RBF; `C`: 0.1/1; `gamma`: scale no RBF; com e sem escalonamento. |
-| Random Forest | `n_estimators`: 50/100/200; `max_depth`: None/5/10; `min_samples_leaf`: 1/2. |
-| AdaBoost | `n_estimators`: 50/100/200; `learning_rate`: 0.01/0.1/1.0. |
+| Árvore de Decisão | `criterion`: `gini`/`entropy`; `max_depth`: `None`/`5`; `min_samples_leaf`: `1`/`2`. |
+| KNN | Pelo menos três valores de `k`, adaptados ao tamanho do conjunto de treino; distâncias Manhattan/Euclidiana; com e sem escalonamento. |
+| SVM | Kernels linear/RBF; `C`: `0.1`/`1`; `gamma=scale` para RBF; com e sem escalonamento. |
+| Random Forest | `n_estimators`: `50`/`100`/`200`; `max_depth`: `None`/`5`/`10`; `min_samples_leaf`: `1`/`2`. |
+| AdaBoost | `n_estimators`: `50`/`100`/`200`; `learning_rate`: `0.01`/`0.1`/`1.0`. |
 
-Os cinco métodos usam a mesma divisão treino/teste, o mesmo esquema de validação cruzada e F1 macro para selecionar hiperparâmetros. O AdaBoost treina estimadores sequencialmente, aumentando a influência relativa de exemplos anteriormente classificados incorretamente. Random Forest treina árvores com aleatoriedade e agrega suas previsões por votação.
+Os cinco modelos utilizam o mesmo particionamento dos dados e o mesmo esquema de validação cruzada. A seleção de hiperparâmetros é feita com `GridSearchCV`, utilizando `f1_macro`. O conjunto de teste não deve ser utilizado para selecionar modelos, atributos ou parâmetros.
 
-### Protocolo Experimental
+O **Random Forest** treina múltiplas árvores com aleatoriedade e agrega suas previsões por votação. O **AdaBoost** treina estimadores sequencialmente, aumentando a influência relativa dos exemplos classificados incorretamente pelos estimadores anteriores.
 
-- Divisão estratificada em treino (80%) e teste reservado (20%), por padrão.
-- Validação cruzada estratificada no treino, com até cinco folds.
-- Hiperparâmetros selecionados com GridSearchCV e `f1_macro`.
-- Imputação, codificação e escalonamento executados dentro de `Pipeline`, evitando vazamento entre folds.
-- O conjunto de teste é utilizado uma única vez para avaliação final, depois do ajuste.
-- São informadas acurácia, precisão macro, revocação macro e F1 macro.
+### Protocolo experimental e métricas
+A configuração padrão para a classificação é:
 
-_Para bases muito pequenas ou com classes raras, o programa pode reduzir o número de folds ou interromper a execução com uma mensagem explicando que não há amostras suficientes para uma divisão estratificada válida._ 
+- divisão estratificada em **80% para treino** e **20% para teste**;
+- validação cruzada estratificada no conjunto de treino, com até **5 folds**;
+- seleção de hiperparâmetros por `GridSearchCV`, usando **F1 macro**;
+- imputação, codificação e escalonamento dentro dos pipelines, prevenindo *data leakage*;
+- avaliação final no conjunto de teste reservado, após a seleção dos modelos.
 
+São reportadas **acurácia, precisão macro, revocação macro e F1 macro**, além de matrizes de confusão e relatórios de classificação. Em bases desbalanceadas, a acurácia não deve ser interpretada isoladamente.
 
-## Resultados e TestesGerados
+Bases muito pequenas ou com classes raras podem não permitir uma divisão estratificada ou a quantidade solicitada de folds. Nesses casos, a aplicação pode reduzir o número de folds ou interromper a execução com uma mensagem de diagnóstico.
 
-Para cada base, os resultados são salvos numa pasta separada:
+### Resultados da classificação
+
+Para cada dataset, os resultados são separados em `results/<dataset>/`:
 
 ```text
 results/<dataset>/
@@ -166,19 +283,19 @@ results/<dataset>/
 │   ├── valores_ausentes.csv
 │   ├── tipos_variaveis.csv
 │   ├── estatisticas_descritivas.csv
-│   └── gráficos exploratórios (.png)
+│   └── *.png
 ├── tables/
 │   ├── cv_resumo.csv
-│   ├── avisos_convergencia.txt      # criado quando houver problemas 
 │   ├── cv_resultados_<modelo>.csv
 │   ├── metricas_teste.csv
 │   ├── relatorio_classificacao_<modelo>.csv
-│   └── matriz_confusao_<modelo>.csv
+│   ├── matriz_confusao_<modelo>.csv
+│   └── avisos_convergencia.txt
 ├── figures/
 │   ├── comparacao_modelos_teste.png
-│   ├── matrizes de confusão (.png, até 30 classes)
+│   ├── matrizes de confusão (*.png)
 │   ├── arvore_decisao_otima.png
-│   └── importâncias de atributos (.png)
+│   └── importâncias de atributos (*.png)
 ├── models/
 │   ├── <modelo>.joblib
 │   ├── melhor_modelo.joblib
@@ -186,29 +303,131 @@ results/<dataset>/
 └── protocolo_experimental.json
 ```
 
-_Se a variável-alvo tiver mais de 30 classes, as matrizes de confusão completas são salvas em CSV, mas a versão gráfica é omitida para evitar uma figura ilegível. A árvore é exibida com profundidade limitada para manter sua visualização compreensível; as regras são exportadas em TXT._
+O arquivo `avisos_convergencia.txt` é gerado quando há avisos relevantes. Para alvos com mais de 30 classes, as matrizes completas podem ser mantidas em CSV sem gerar uma figura pouco legível. A árvore é apresentada com profundidade limitada para facilitar a visualização, e suas regras são exportadas em arquivo de texto.
+
+---
+
+## Parte 2 — Computação Natural
+Esta parte consiste em construir uma árvore de decisão para o jogo de adivinhação de números. O computador deve identificar um número inteiro do intervalo de **1 a 16**, realizando perguntas binárias do tipo:
+
+> O número é menor ou igual a `k`?
+
+Para um nó que representa o intervalo `[mínimo, máximo]`, uma resposta positiva conduz ao intervalo esquerdo `[mínimo, k]`, enquanto uma resposta negativa conduz ao intervalo direito `[k+1, máximo]`. O limiar `k` precisa pertencer ao intervalo de decisões válido para aquele nó. O processo continua até que cada número seja identificado.
+
+A implementação generaliza o tamanho da instância para `N >= 2`. O protocolo experimental está configurado, por padrão, para avaliar as instâncias **N = 4, 8 e 16**; a instância N = 16 corresponde ao intervalo completo proposto para o tema.
 
 
-## Estrutura do projeto e Observações
+Um candidato é representado por um vetor de **N-1 números reais no intervalo [0, 1]**, organizado em pré-ordem. Cada gene é convertido em um limiar inteiro válido para o intervalo associado ao nó da árvore. A decodificação é recursiva: o primeiro gene define a pergunta da raiz; os genes seguintes definem as perguntas dos subintervalos esquerdo e direito.
+
+Assim, os três algoritmos trabalham com vetores de mesma dimensão para uma mesma instância. 
+
+A avaliação simula o jogo para todos os números de `1` a `N` e conta quantas perguntas são necessárias para identificar cada um. A função objetivo é a **média de perguntas**:
+
+$$
+f(x) = \frac{1}{N}\sum_{i=1}^{N} d_i
+$$
+
+em que `d_i` é a quantidade de perguntas realizada para identificar o número `i`. O problema é de **minimização**. Também são calculados o maior e o menor número de perguntas, a viabilidade e a quantidade de nós da árvore.
+
+O decodificador limita cada gene ao intervalo `[0, 1]` e escolhe um limiar válido dentro do intervalo do nó. Dessa forma, para um cromossomo com dimensão correta, cada divisão produz dois intervalos não vazios e a recursão termina em folhas que representam números individuais. Portanto, a representação atual constrói árvores válidas para o problema; a taxa de viabilidade tende a ser 100% e, isoladamente, não diferencia o desempenho dos algoritmos.
+
+A árvore é sempre binária completa, com `N` folhas e `N-1` nós de decisão, totalizando **`2N-1` nós**. Consequentemente, a quantidade de nós é fixa para uma instância e não é otimizada pela função objetivo atual. A comparação entre os métodos deve concentrar-se principalmente no custo médio de perguntas e na convergência. Para otimizar também a complexidade estrutural, seria necessário estender a representação para permitir remover ou desativar nós sem perder a capacidade de identificar todos os números.
+
+### Algoritmos implementados
+
+Os três métodos possuem implementação própria no repositório. As funções de otimização não são chamadas de bibliotecas prontas de meta-heurísticas.
+
+#### Algoritmo Genético (AG)
+
+- **Indivíduo:** vetor real de dimensão `N-1`, com genes em `[0, 1]`.
+- **Inicialização:** indivíduos gerados aleatoriamente.
+- **Seleção:** torneio com até três candidatos.
+- **Cruzamento:** cruzamento uniforme por gene; quando aplicado, cada posição do filho é escolhida de um dos pais.
+- **Mutação:** perturbação gaussiana independente por gene, seguida de limitação ao intervalo `[0, 1]`.
+- **Substituição:** preservação dos melhores indivíduos por elitismo.
+
+Parâmetros padrão no código: população de `30` indivíduos, elitismo de `2`, taxa de cruzamento `0.85`, taxa de mutação `0.08` e desvio-padrão `0.18` para a perturbação gaussiana.
+
+#### Otimização por Enxame de Partículas (PSO)
+
+- **Partícula:** vetor real de dimensão `N-1`, com posições em `[0, 1]`.
+- **Velocidade:** cada dimensão é atualizada com termos de inércia, cognitivo e social.
+- **Memória individual:** cada partícula mantém sua melhor posição (`pbest`).
+- **Memória coletiva:** o enxame mantém a melhor posição encontrada (`gbest`).
+- **Limites:** as velocidades são limitadas a `[-0.25, 0.25]` e as posições a `[0, 1]`.
+
+Parâmetros padrão no código: enxame de `20` partículas, inércia `0.65` e coeficientes cognitivo e social `1.4`. As velocidades iniciais são sorteadas no intervalo `[-0.15, 0.15]`.
+
+#### Sistema Imunológico Artificial — CLONALG
+
+- **Anticorpo:** vetor real de dimensão `N-1`, com genes em `[0, 1]`.
+- **Afinidade:** anticorpos com menor custo da função objetivo são considerados melhores.
+- **Seleção:** são selecionados os melhores anticorpos da população.
+- **Clonagem:** a quantidade de clones depende da posição do anticorpo no ranking; os mais bem avaliados recebem mais clones.
+- **Hipermutação:** os genes dos clones podem sofrer perturbações gaussianas, com intensidade dependente do ranking, respeitando os limites `[0, 1]`.
+- **Atualização:** população e clones são reunidos, ordenados pelo custo e truncados para manter o tamanho definido.
+
+Parâmetros padrão no código: população de `20` anticorpos e seleção de até `5` pais. A intensidade da mutação varia com o ranking dos pais, e a probabilidade de mutação por gene também depende dessa intensidade.
+
+### Protocolo experimental
+
+A função `run_experiments` em `src/optimization/experiment.py` define a configuração padrão:
+
+| Parâmetro | Valor padrão |
+|---|---:|
+| Instâncias | `4`, `8` e `16` |
+| Execuções independentes por algoritmo e instância | `10` |
+| Orçamento por execução | `3000` avaliações da função objetivo |
+| Semente-base | `2026` |
+
+Cada execução recebe uma semente derivada da semente-base, do tamanho da instância, do algoritmo e do número da execução. O número de avaliações é contado durante a inicialização e a produção de candidatos, permitindo acompanhar o progresso em função do orçamento efetivamente consumido, e não apenas do número de iterações.
+
+O experimento registra por execução o melhor custo, a média e o máximo de perguntas, a quantidade de nós, a viabilidade, o número de avaliações, o tempo de execução e a semente utilizada. Para cada combinação de instância e algoritmo, também calcula melhor valor, média, desvio-padrão e taxa de viabilidade.
+
+A comparação deve utilizar o mesmo conjunto de instâncias, a mesma função objetivo e o mesmo orçamento de avaliações para os três métodos. O mínimo de **10 execuções independentes** deve ser mantido na avaliação final; valores menores são adequados apenas para testes rápidos e geram um aviso no experimento.
+
+### Resultados da otimização
+
+A execução do experimento gera a seguinte organização:
 
 ```text
-.
-├── README.md
-├── requirements.txt
-├── run.py
-├── data/
-│   ├── README.md
-│   └── dataset.data              # dataset-exemplo 
-├── src/
-│   └── supervised/
-│       ├── data_loader.py        # descoberta e leitura .csv/.data
-│       ├── eda.py                # EDA independente do domínio
-│       ├── models.py             # pré-processamento e cinco modelos
-│       └── train.py              # experimentação e resultados
-├── results/
-└── tests/
-    └── test_supervised.py
+results/
+├── tables/
+│   ├── runs.csv
+│   └── summary.csv
+├── figures/
+│   ├── comparacao_n4.png
+│   ├── comparacao_n8.png
+│   ├── comparacao_n16.png
+│   ├── convergencia_n4.png
+│   ├── convergencia_n8.png
+│   └── convergencia_n16.png
+└── histories.json
 ```
-- A inferência automática de tipos é baseada nos valores armazenados. Quando números representam categorias (em vez de medidas), configure `--categorical-cols`.
-- Categorias com milhares de valores distintos podem gerar muitas colunas no One-Hot Encoding e aumentar memória/tempo.
-- Colunas de data e hora são lidas conforme o parser do pandas; para usá-las como atributos numéricos temporais, pode ser necessário transformá-las previamente.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `tables/runs.csv` | Uma linha por execução: instância, algoritmo, execução, semente, melhor custo, média e máximo de perguntas, nós, viabilidade, avaliações e tempo. |
+| `tables/summary.csv` | Melhor custo, média, desvio-padrão e taxa de viabilidade por instância e algoritmo. |
+| `histories.json` | Histórico do custo por avaliação para cada execução, utilizado na geração das curvas de convergência. |
+| `figures/comparacao_nN.png` | Comparação das médias do custo por algoritmo para a instância `N`, com barras de desvio-padrão. |
+| `figures/convergencia_nN.png` | Curvas médias de convergência *best-so-far* em função das avaliações da função objetivo, com faixa de desvio-padrão. |
+
+Os históricos existentes são mesclados com os novos resultados usando instância, algoritmo, número da execução e semente como identificadores. Assim, uma execução com a mesma identificação substitui a entrada anterior correspondente no arquivo de histórico.
+
+## Testes automatizados
+
+Os testes disponíveis na estrutura atual podem ser executados a partir da raiz do repositório:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+O arquivo `tests/test_supervised.py` contém testes da parte de classificação, enquanto `tests/test_problem.py` contém testes relacionados ao problema de otimização.
+
+## Entrega
+
+```bash
+git tag v1.0-submissao
+git push origin v1.0-submissao
+```

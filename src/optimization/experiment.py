@@ -50,21 +50,17 @@ def _merge_histories(existing: list[dict], new_entries: list[dict]) -> list[dict
 
 
 def run_experiments(instances=(4, 8, 16), runs=10, budget=3000, seed=2026):
-    if runs < 10:
-        print("AVISO: o PDF exige no mínimo 10 execuções independentes; "
-              "este modo reduzido serve apenas para teste.")[cite: 1]
-
     all_rows = []
     new_histories = []
     for n in instances:
-        problem = NumberGuessingProblem(n)[cite: 1, 4]
-        for alg_index, (name, algorithm) in enumerate(ALGORITHMS.items()):[cite: 1]
-            for run_no in range(1, runs + 1):[cite: 1]
-                run_seed = seed + n * 10000 + alg_index * 1000 + run_no[cite: 1]
-                start = time.perf_counter()[cite: 1]
-                result = algorithm(problem, budget, run_seed)[cite: 1, 2, 3, 5]
-                elapsed = time.perf_counter() - start[cite: 1]
-                metrics = problem.evaluate(result["solution"])[cite: 1, 4]
+        problem = NumberGuessingProblem(n)
+        for alg_index, (name, algorithm) in enumerate(ALGORITHMS.items()):
+            for run_no in range(1, runs + 1):
+                run_seed = seed + n * 10000 + alg_index * 1000 + run_no
+                start = time.perf_counter()
+                result = algorithm(problem, budget, run_seed)
+                elapsed = time.perf_counter() - start
+                metrics = problem.evaluate(result["solution"])
                 row = {
                     "instance_n": n,
                     "algorithm": name,
@@ -77,8 +73,8 @@ def run_experiments(instances=(4, 8, 16), runs=10, budget=3000, seed=2026):
                     "feasible": metrics["feasible"],
                     "evaluations": result["evaluations"],
                     "seconds": elapsed,
-                }[cite: 1, 2, 3, 4, 5]
-                all_rows.append(row)[cite: 1]
+                }
+                all_rows.append(row)
                 new_histories.append({
                     "instance_n": n,
                     "algorithm": name,
@@ -88,10 +84,10 @@ def run_experiments(instances=(4, 8, 16), runs=10, budget=3000, seed=2026):
                         {"evaluations": ev, "cost": c}
                         for ev, c in result.get("history", [])
                     ],
-                })[cite: 1, 2, 3, 5]
+                })
                 print(f"N={n:2} | {name:7} | execução {run_no:02}/{runs} | "
                       f"média={metrics['average_questions']:.4f} | "
-                      f"avaliações={result['evaluations']}")[cite: 1, 2, 3, 4, 5]
+                      f"avaliações={result['evaluations']}")
 
     out = Path("results/tables")
     out.mkdir(parents=True, exist_ok=True)
@@ -99,7 +95,7 @@ def run_experiments(instances=(4, 8, 16), runs=10, budget=3000, seed=2026):
         with (out / "runs.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(all_rows[0]))
             writer.writeheader()
-            writer.writerows(all_rows)[cite: 1]
+            writer.writerows(all_rows)
 
     summary = []
     for n in instances:

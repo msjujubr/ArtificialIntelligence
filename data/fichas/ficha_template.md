@@ -14,3 +14,4 @@
 - **Justificativa da escolha:**
 - **Limitações conhecidas da coleta/base:**
 - **Decisões de pré-processamento:**
+
