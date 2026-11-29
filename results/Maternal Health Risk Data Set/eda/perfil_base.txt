@@ -1,0 +1,13 @@
+Amostras: 1014
+Atributos preditivos: 6
+Variável-alvo: RiskLevel
+Classes: 3
+Registros duplicados (linha completa): 562
+Valores ausentes totais: 0
+Atributos numéricos: 6
+Atributos categóricos: 0
+
+A distribuição da variável-alvo foi salva em distribuicao_classes.csv.
+A EDA não remove duplicatas nem registros com atributos ausentes.
+Valores ausentes nos atributos serão imputados dentro dos pipelines de treino.
+Registros sem valor na variável-alvo são removidos antes da modelagem.

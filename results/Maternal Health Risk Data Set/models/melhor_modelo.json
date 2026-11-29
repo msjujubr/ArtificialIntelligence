@@ -1,0 +1,18 @@
+{
+  "modelo": "random_forest",
+  "nome": "Random Forest",
+  "variavel_alvo": "RiskLevel",
+  "atributos_entrada": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ],
+  "classes": [
+    "high risk",
+    "low risk",
+    "mid risk"
+  ]
+}

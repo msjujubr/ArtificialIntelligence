@@ -1,0 +1,68 @@
+{
+  "arquivo": "/home/msjujubr/Documents/Faculdade/ArtificialIntelligence/data/Maternal Health Risk Data Set.csv",
+  "extensao": ".csv",
+  "separador": ",",
+  "cabecalho": "presente",
+  "linhas": 1014,
+  "colunas": 7,
+  "linhas_sem_alvo_removidas": 0,
+  "atributos_totalmente_vazios_removidos": [],
+  "colunas_excluidas_pelo_usuario": [],
+  "nome_variavel_alvo": "RiskLevel",
+  "atributos_preditivos": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ],
+  "atributos_numericos": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ],
+  "atributos_categoricos": [],
+  "atributos_categoricos_forcados": [],
+  "n_registros_duplicados": 562,
+  "python_version": "3.12.3",
+  "scikit_learn_version": "1.9.1",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "scoring": "f1_macro",
+  "n_total": 1014,
+  "n_treino": 811,
+  "n_teste": 203,
+  "classes": [
+    "high risk",
+    "low risk",
+    "mid risk"
+  ],
+  "classes_treino": {
+    "low risk": 325,
+    "mid risk": 269,
+    "high risk": 217
+  },
+  "classes_teste": {
+    "low risk": 81,
+    "mid risk": 67,
+    "high risk": 55
+  },
+  "modelo_selecionado_por_cv": "Random Forest",
+  "avisos_convergencia": [
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.",
+    "SVM: Solver terminated early (max_iter=10000).  Consider pre-processing your data with StandardScaler or MinMaxScaler."
+  ]
+}

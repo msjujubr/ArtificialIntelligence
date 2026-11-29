@@ -1,0 +1,88 @@
+|--- numericas__BS <= 7.950
+|   |--- numericas__SystolicBP <= 132.500
+|   |   |--- numericas__SystolicBP <= 129.500
+|   |   |   |--- numericas__BodyTemp <= 99.500
+|   |   |   |   |--- numericas__BS <= 7.005
+|   |   |   |   |   |--- numericas__DiastolicBP <= 49.500
+|   |   |   |   |   |   |--- class: low risk
+|   |   |   |   |   |--- numericas__DiastolicBP >  49.500
+|   |   |   |   |   |   |--- numericas__Age <= 19.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 10
+|   |   |   |   |   |   |--- numericas__Age >  19.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 11
+|   |   |   |   |--- numericas__BS >  7.005
+|   |   |   |   |   |--- numericas__SystolicBP <= 95.000
+|   |   |   |   |   |   |--- numericas__HeartRate <= 81.000
+|   |   |   |   |   |   |   |--- class: low risk
+|   |   |   |   |   |   |--- numericas__HeartRate >  81.000
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- numericas__SystolicBP >  95.000
+|   |   |   |   |   |   |--- numericas__BS <= 7.750
+|   |   |   |   |   |   |   |--- truncated branch of depth 9
+|   |   |   |   |   |   |--- numericas__BS >  7.750
+|   |   |   |   |   |   |   |--- truncated branch of depth 7
+|   |   |   |--- numericas__BodyTemp >  99.500
+|   |   |   |   |--- numericas__Age <= 17.500
+|   |   |   |   |   |--- numericas__BS <= 7.250
+|   |   |   |   |   |   |--- numericas__BS <= 6.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- numericas__BS >  6.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |--- numericas__BS >  7.250
+|   |   |   |   |   |   |--- numericas__BS <= 7.600
+|   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |--- numericas__BS >  7.600
+|   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |--- numericas__Age >  17.500
+|   |   |   |   |   |--- numericas__HeartRate <= 64.000
+|   |   |   |   |   |   |--- class: high risk
+|   |   |   |   |   |--- numericas__HeartRate >  64.000
+|   |   |   |   |   |   |--- numericas__Age <= 60.000
+|   |   |   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |   |   |--- numericas__Age >  60.000
+|   |   |   |   |   |   |   |--- class: low risk
+|   |   |--- numericas__SystolicBP >  129.500
+|   |   |   |--- class: mid risk
+|   |--- numericas__SystolicBP >  132.500
+|   |   |--- numericas__BS <= 6.750
+|   |   |   |--- class: mid risk
+|   |   |--- numericas__BS >  6.750
+|   |   |   |--- class: high risk
+|--- numericas__BS >  7.950
+|   |--- numericas__SystolicBP <= 135.000
+|   |   |--- numericas__BS <= 9.500
+|   |   |   |--- numericas__Age <= 15.000
+|   |   |   |   |--- class: high risk
+|   |   |   |--- numericas__Age >  15.000
+|   |   |   |   |--- numericas__SystolicBP <= 84.000
+|   |   |   |   |   |--- class: high risk
+|   |   |   |   |--- numericas__SystolicBP >  84.000
+|   |   |   |   |   |--- numericas__HeartRate <= 83.000
+|   |   |   |   |   |   |--- numericas__HeartRate <= 79.000
+|   |   |   |   |   |   |   |--- truncated branch of depth 5
+|   |   |   |   |   |   |--- numericas__HeartRate >  79.000
+|   |   |   |   |   |   |   |--- class: high risk
+|   |   |   |   |   |--- numericas__HeartRate >  83.000
+|   |   |   |   |   |   |--- numericas__BodyTemp <= 101.500
+|   |   |   |   |   |   |   |--- class: mid risk
+|   |   |   |   |   |   |--- numericas__BodyTemp >  101.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- numericas__BS >  9.500
+|   |   |   |--- numericas__Age <= 41.000
+|   |   |   |   |--- numericas__DiastolicBP <= 92.500
+|   |   |   |   |   |--- class: high risk
+|   |   |   |   |--- numericas__DiastolicBP >  92.500
+|   |   |   |   |   |--- class: high risk
+|   |   |   |--- numericas__Age >  41.000
+|   |   |   |   |--- numericas__BS <= 11.500
+|   |   |   |   |   |--- class: high risk
+|   |   |   |   |--- numericas__BS >  11.500
+|   |   |   |   |   |--- numericas__BS <= 12.500
+|   |   |   |   |   |   |--- class: mid risk
+|   |   |   |   |   |--- numericas__BS >  12.500
+|   |   |   |   |   |   |--- numericas__HeartRate <= 78.000
+|   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |--- numericas__HeartRate >  78.000
+|   |   |   |   |   |   |   |--- class: mid risk
+|   |--- numericas__SystolicBP >  135.000
+|   |   |--- class: high risk

@@ -1,0 +1,6 @@
+﻿modelo,f1_macro_cv_media,f1_macro_cv_desvio,melhores_parametros
+Random Forest,0.8262286361700892,0.012591330406807558,"{""model__max_depth"": null, ""model__min_samples_leaf"": 1, ""model__n_estimators"": 100}"
+Árvore de Decisão,0.8014547870055422,0.025387545344493275,"{""model__criterion"": ""gini"", ""model__max_depth"": null, ""model__min_samples_leaf"": 1}"
+KNN,0.7123818762613344,0.0289824797231458,"{""model__n_neighbors"": 3, ""model__p"": 1, ""model__weights"": ""uniform"", ""scaler"": ""passthrough""}"
+AdaBoost,0.6659695994238775,0.017092342136462813,"{""model__learning_rate"": 1.0, ""model__n_estimators"": 100}"
+SVM,0.6379138562734976,0.02297873690978547,"{""model__C"": 1, ""model__kernel"": ""linear"", ""scaler"": ""StandardScaler(with_mean=False)""}"

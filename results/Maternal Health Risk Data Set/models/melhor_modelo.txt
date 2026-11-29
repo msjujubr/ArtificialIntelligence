@@ -1,0 +1,2 @@
+Modelo selecionado exclusivamente pela validação cruzada no treino: Random Forest
+F1 macro médio CV: 0.826229
